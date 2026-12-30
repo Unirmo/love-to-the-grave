@@ -175,10 +175,28 @@ h1 {
     ♡A+A ♡
   </div>
 
-</div>
+  <div class="signature">
+    ♡A+A ♡
+  </div>
 
-<!-- ПОДСКАЗКА ДЛЯ МУЗЫКИ -->
-<div class="music-hint" id="hint">нажми, чтобы включить музыку</div>
+</div>   <!-- ← вот этот закрывающий div контейнера -->
+
+<!-- ↓↓↓ ВСТАВЬ КНОПКУ СЮДА ↓↓↓ -->
+<button id="music-btn" style="
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 100;
+  background: rgba(189, 100, 255, 0.3);
+  border: 2px solid #d99aff;
+  color: #f0d5ff;
+  padding: 10px 16px;
+  border-radius: 30px;
+  font-size: 14px;
+  cursor: pointer;
+  backdrop-filter: blur(5px);
+">🎵 Наша песня</button>
+<!-- ↑↑↑ КОНЕЦ КНОПКИ ↑↑↑ -->
 
 <!-- АУДИО -->
 <audio id="bg-music" loop preload="auto">
