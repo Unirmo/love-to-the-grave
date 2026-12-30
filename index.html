@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love to the Grave 💜</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(ellipse, #281039, #090510 75%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #e8caff;
+  font-family: Georgia, serif;
+}
+
+.container {
+  text-align: center;
+  width: 100%;
+  padding: 15px;
+  animation: appear 2s ease;
+}
+
+.heart-frame {
+  position: relative;
+  width: min(100%, 390px);
+  height: 330px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 15px #bd64ff);
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.heart-frame svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+
+.heart-frame path {
+  fill: rgba(165, 70, 255, 0.10);
+  stroke: #d99aff;
+  stroke-width: 3;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  stroke-linecap: round;
+  animation: draw 4s ease forwards,
+             glow 2s infinite alternate 4s;
+}
+
+
+.text-inside {
+  position: relative;
+  z-index: 2;
+  width: 68%;
+  margin-top: -5px;
+}
+
+h1 {
+  font-size: clamp(27px, 7vw, 38px);
+  font-style: italic;
+  color: #f0d5ff;
+  text-shadow: 0 0 15px #bd65ff,
+               0 0 35px #9b42e8;
+  line-height: 1.15;
+}
+
+.subtitle {
+  margin-top: 12px;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  line-height: 1.4;
+  color: #d5a5f5;
+  text-shadow: 0 0 12px #bd65ff;
+}
+
+
+.signature {
+  margin-top: 5px;
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: #a77ac3;
+}
+
+.particle {
+  position: absolute;
+  color: #d99aff;
+  animation: float 5s infinite ease-in-out;
+  text-shadow: 0 0 12px #bd65ff;
+}
+
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.05); }
+}
+
+@keyframes glow {
+  to { stroke: #ffffff; }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: .3;
+  }
+  50% {
+    transform: translateY(-35px);
+    opacity: 1;
+  }
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="heart-frame">
+    <svg viewBox="0 0 300 280">
+      <path d="
+        M150 255
+        C120 225 20 155 20 85
+        C20 15 110 0 150 65
+        C190 0 280 15 280 85
+        C280 155 180 225 150 255 Z
+      "/>
+    </svg>
+
+    <div class="text-inside">
+      <h1>love to the grave</h1>
+      <div class="subtitle">
+        eternal love and devotion
+      </div>
+    </div>
+  </div>
+
+  <div class="signature">
+    made for beloved girl ♡
+  </div>
+  <div class="signature">
+    ♡A+A ♡
+  </div>
+
+</div>
+
+<script>
+for (let i = 0; i < 22; i++) {
+  const heart = document.createElement("div");
+  heart.className = "particle";
+  heart.innerHTML = "♡";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.top = Math.random() * 100 + "vh";
+  heart.style.fontSize =
+    (12 + Math.random() * 20) + "px";
+  heart.style.animationDelay =
+    Math.random() * 5 + "s";
+  document.body.appendChild(heart);
+}
+</script>
+</body>
+</html>
